@@ -1,0 +1,30 @@
+<div class="menu-container">
+  <h1>☕ Menú de VirtualCoffee</h1>
+
+  <div *ngIf="menu.length === 0; else showMenu">
+    <p>Cargando menú desde la API...</p>
+    </div>
+
+  <ng-template #showMenu>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tamaño</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bebida of menu">
+          <td>{{ bebida.id }}</td>
+          <td>{{ bebida.name }}</td>
+          <td>{{ bebida.size }}</td>
+          <td>{{ bebida.price | currency:'COP':'$' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-template>
+
+</div>
+<app-bebida-form (onBebidaAdded)="cargarMenu()"></app-bebida-form>
